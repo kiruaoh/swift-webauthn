@@ -27,6 +27,12 @@ public struct AuthenticatorAttestationResponse: Sendable {
     ///
     /// When decoding using `Decodable`, this is decoded from base64url to bytes.
     public let attestationObject: [UInt8]
+
+    /// Creates an authenticator attestation response from decoded byte fields.
+    public init(clientDataJSON: [UInt8], attestationObject: [UInt8]) {
+        self.clientDataJSON = clientDataJSON
+        self.attestationObject = attestationObject
+    }
 }
 
 extension AuthenticatorAttestationResponse: Codable {

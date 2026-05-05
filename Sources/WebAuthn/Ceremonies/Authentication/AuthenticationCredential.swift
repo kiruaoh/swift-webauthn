@@ -32,6 +32,21 @@ public struct AuthenticationCredential: Sendable {
 
     /// Value will always be ``CredentialType/publicKey`` (for now)
     public let type: CredentialType
+
+    /// Creates the unprocessed response received from `navigator.credentials.get()`.
+    public init(
+        id: URLEncodedBase64,
+        rawID: [UInt8],
+        response: AuthenticatorAssertionResponse,
+        authenticatorAttachment: AuthenticatorAttachment? = nil,
+        type: CredentialType = .publicKey
+    ) {
+        self.id = id
+        self.rawID = rawID
+        self.response = response
+        self.authenticatorAttachment = authenticatorAttachment
+        self.type = type
+    }
 }
 
 extension AuthenticationCredential: Codable {

@@ -29,6 +29,19 @@ public struct RegistrationCredential: Sendable {
 
     /// The attestation response from the authenticator.
     public let attestationResponse: AuthenticatorAttestationResponse
+
+    /// Creates the unprocessed response received from `navigator.credentials.create()`.
+    public init(
+        id: URLEncodedBase64,
+        type: CredentialType = .publicKey,
+        rawID: [UInt8],
+        attestationResponse: AuthenticatorAttestationResponse
+    ) {
+        self.id = id
+        self.type = type
+        self.rawID = rawID
+        self.attestationResponse = attestationResponse
+    }
 }
 
 extension RegistrationCredential: Codable {
